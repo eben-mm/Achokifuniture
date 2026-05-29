@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Achoki Furnitures - Premium handcrafted furniture in Nairobi. Sustainable mahogany and cypress pieces. Call 0728447710.">
+    <meta name="keywords" content="furniture, Nairobi, Kenya, handcrafted, mahogany, cypress, bespoke furniture, 0728447710">
+    <title>Achoki Furnitures | Premium Handcrafted Furniture in Nairobi</title>
+    
+    <!-- Google Fonts: Playfair Display (Elegant Headings) & Poppins (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES: Forest Green Theme --- */
+        :root {
+            /* Brand Colors */
+            --primary: #2E4A3D;       /* Deep Forest Green */
+            --primary-dark: #1e3229;
+            --secondary: #4A6B5C;     /* Sage Green */
+            
+            /* Accents */
+            --accent: #8D5B4C;        /* Wood/Leather Tone */
+            --accent-gold: #D4AF37;   /* Gold for highlights */
+            
+            /* Neutrals */
+            --dark: #1a1a1a;
+            --text-gray: #555555;
+            --light-bg: #F9F9F9;
+            --white: #ffffff;
+            --off-white: #F5F5F5;
+
+            /* Utilities */
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        .top-bar {
+            background: var(--dark);
+            color: #ccc;
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-info span { margin-right: 20px; }
+        .top-info i { color: var(--accent); margin-right: 5px; }
+
+        .main-header {
+            background: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: padding 0.3s;
+        }
+
+        .main-header.scrolled {
+            padding: 10px 0;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i { color: var(--accent); }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--primary); }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover { color: var(--accent); }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(20, 40, 30, 0.7), rgba(20, 40, 30, 0.5)), 
+                        url('https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features { background: var(--white); }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .feature-box:hover {
+            box-shadow: var(--shadow-md);
+            border-color: #eee;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            background: var(--light-bg);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-box h3 { margin-bottom: 10px; font-size: 1.25rem; }
+        .feature-box p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* --- CATEGORIES SECTION --- */
+        .categories { background: var(--light-bg); }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .cat-card {
+            position: relative;
+            height: 300px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .cat-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .cat-card:hover img { transform: scale(1.1); }
+
+        .cat-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+        }
+
+        .cat-overlay h3 { color: white; margin-bottom: 5px; }
+        .cat-overlay span { font-size: 0.9rem; opacity: 0.8; }
+
+        /* --- PRODUCTS SECTION --- */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #ddd;
+            background: transparent;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .prod-img-box {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .prod-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .prod-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transform: translateX(50px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .prod-actions {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .action-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .action-icon:hover { background: var(--primary); color: white; }
+
+        .prod-details { padding: 20px; text-align: center; }
+        
+        .prod-cat {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .prod-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .prod-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-wa:hover { background: #1ebc57; }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-text h2 { margin-bottom: 20px; font-size: 2.2rem; }
+        .about-text p { margin-bottom: 20px; color: var(--text-gray); }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 30px;
+        }
+
+        .stat-item h4 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        .stat-item p { font-size: 0.9rem; margin: 0; }
+
+        /* --- BANNER --- */
+        .cta-banner {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* --- CONTACT --- */
+        .contact { background: var(--light-bg); }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+        }
+
+        .contact-info h3 { color: white; margin-bottom: 25px; }
+        
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .info-row i {
+            font-size: 1.2rem;
+            margin-right: 15px;
+            color: var(--accent-gold);
+            margin-top: 5px;
+        }
+
+        .contact-form-wrapper {
+            padding: 40px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p { font-size: 0.9rem; margin-bottom: 20px; line-height: 1.8; }
+
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--accent-gold); padding-left: 5px; }
+
+        .newsletter-form { display: flex; margin-top: 15px; }
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        .newsletter-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.1);
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { background: var(--primary); }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* --- FLOATING ACTIONS --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 99;
+        }
+
+        .back-to-top.active { opacity: 1; visibility: visible; }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #333;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideUp 0.3s ease;
+            min-width: 300px;
+        }
+
+        .toast.success { background: var(--primary); }
+        .toast i { color: var(--accent-gold); }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .mobile-toggle { display: block; }
+            
+            .hero h1 { font-size: 2.8rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .hero { height: auto; padding: 120px 0 80px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 2rem; }
+        }
+
+        /* Mobile Nav Overlay */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1001;
+            opacity: 0; visibility: hidden;
+            transition: 0.3s;
+        }
+        
+        .mobile-nav {
+            position: fixed;
+            top: 0; right: -300px;
+            width: 280px; height: 100%;
+            background: white;
+            z-index: 1002;
+            transition: 0.3s;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav.active, .mobile-nav-overlay.active { 
+            right: 0; opacity: 1; visibility: visible; 
+        }
+        
+        .mobile-nav a {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .close-nav {
+            align-self: flex-end;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-info">
+                <span><i class="fas fa-phone-alt"></i> 0728447710</span>
+                <span><i class="fas fa-envelope"></i> info@achokifurnitures.co.ke</span>
+            </div>
+            <div class="top-socials">
+                <a href="#" style="color:white; margin-left:10px;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="color:white; margin-left:10px;"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-flex">
+            <a href="#" class="logo">
+                <i class="fas fa-chair"></i> ACHOKI FURNITURES
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#products" class="nav-link">Shop</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <div class="icon-btn"><i class="fas fa-search"></i></div>
+                <div class="icon-btn" onclick="showToast('Wishlist feature coming soon!', 'info')">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="icon-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </div>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav-overlay" id="navOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-nav" id="closeNav">&times;</div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Shop</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+            <p class="hero-subtitle">Premium Kenyan Craftsmanship</p>
+            <h1>Timeless Furniture for <br> Modern Living</h1>
+            <p>Handcrafted mahogany and cypress pieces designed to last generations. Experience the beauty of Kenyan heritage in your home.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag"></i> Shop Collection
+                </a>
+                <a href="https://wa.me/254728447710" class="btn btn-outline" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding features" id="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Why Choose Achoki</h2>
+                <p>We combine traditional woodworking techniques with modern design to deliver excellence.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Premium Quality</h3>
+                    <p>Sourced from certified sustainable forests for durability and elegance.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>Expert Craftsmanship</h3>
+                    <p>Built by skilled artisans with decades of experience in woodwork.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                    <h3>Nairobi Delivery</h3>
+                    <p>Reliable delivery service to your doorstep anywhere in Nairobi.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>5 Year Warranty</h3>
+                    <p>We stand by our quality with comprehensive warranty coverage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding" style="background: var(--light-bg);">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1581539250439-c96689b516dd?q=80&w=800&auto=format&fit=crop" alt="Furniture Workshop">
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <h2>Crafting Comfort Since 1995</h2>
+                    <p>At Achoki Furnitures, we believe furniture is not just about utility; it's about creating memories. Our workshop in Nairobi is where raw mahogany and cypress timber is transformed into functional art.</p>
+                    <p>We pay meticulous attention to detail, from the selection of wood grains to the finishing polish, ensuring every piece meets our high standards.</p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <h4>25+</h4>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>1k+</h4>
+                            <p>Happy Homes</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>100%</h4>
+                            <p>Sustainable</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section-padding categories" id="categories">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Explore Categories</h2>
+                <p>Find the perfect piece for every room in your home.</p>
+            </div>
+            <div class="categories-grid">
+                <div class="cat-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://picsum.photos/seed/livingroom2/400/300.jpg" alt="Living Room">
+                    <div class="cat-overlay">
+                        <h3>Living Room</h3>
+                        <span>12 Items</span>
+                    </div>
+                </div>
+                <div class="cat-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://picsum.photos/seed/bedroom2/400/300.jpg" alt="Bedroom">
+                    <div class="cat-overlay">
+                        <h3>Bedroom</h3>
+                        <span>8 Items</span>
+                    </div>
+                </div>
+                <div class="cat-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://picsum.photos/seed/dining2/400/300.jpg" alt="Dining">
+                    <div class="cat-overlay">
+                        <h3>Dining</h3>
+                        <span>5 Items</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section-padding" id="products">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Featured Collection</h2>
+                <p>Our most popular handpicked designs.</p>
+            </div>
+
+            <div class="filter-tabs" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="living">Living Room</button>
+                <button class="filter-btn" data-filter="bedroom">Bedroom</button>
+                <button class="filter-btn" data-filter="dining">Dining</button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="living" data-aos="fade-up">
+                    <div class="prod-img-box">
+                        <img src="https://picsum.photos/seed/sofa/400/300.jpg" alt="Velvet Sofa">
+                        <span class="badge">Best Seller</span>
+                        <div class="prod-actions">
+                            <div class="action-icon" title="Add to Cart" onclick="addToCart('Velvet 3-Seater Sofa')"><i class="fas fa-shopping-cart"></i></div>
+                            <div class="action-icon" title="View Details"><i class="far fa-eye"></i></div>
+                        </div>
+                    </div>
+                    <div class="prod-details">
+                        <div class="prod-cat">Living Room</div>
+                        <h3 class="prod-title">Royal Mahogany Sofa</h3>
+                        <span class="prod-price">KSh 85,000</span>
+                        <button class="btn-wa" onclick="orderViaWhatsapp('Royal Mahogany Sofa')">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="bedroom" data-aos="fade-up" data-aos-delay="100">
+                    <div class="prod-img-box">
+                        <img src="https://picsum.photos/seed/bed/400/300.jpg" alt="King Bed">
+                        <div class="prod-actions">
+                            <div class="action-icon" onclick="addToCart('Cypress King Bed')"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="prod-details">
+                        <div class="prod-cat">Bedroom</div>
+                        <h3 class="prod-title">Cypress King Bed</h3>
+                        <span class="prod-price">KSh 65,000</span>
+                        <button class="btn-wa" onclick="orderViaWhatsapp('Cypress King Bed')">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="dining" data-aos="fade-up" data-aos-delay="200">
+                    <div class="prod-img-box">
+                        <img src="https://picsum.photos/seed/table/400/300.jpg" alt="Dining Set">
+                        <span class="badge">New</span>
+                        <div class="prod-actions">
+                            <div class="action-icon" onclick="addToCart('6-Seater Dining Set')"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="prod-details">
+                        <div class="prod-cat">Dining</div>
+                        <h3 class="prod-title">6-Seater Dining Set</h3>
+                        <span class="prod-price">KSh 95,000</span>
+                        <button class="btn-wa" onclick="orderViaWhatsapp('6-Seater Dining Set')">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="living" data-aos="fade-up" data-aos-delay="300">
+                    <div class="prod-img-box">
+                        <img src="https://picsum.photos/seed/cabinet/400/300.jpg" alt="Display Cabinet">
+                        <div class="prod-actions">
+                            <div class="action-icon" onclick="addToCart('Glass Display Cabinet')"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="prod-details">
+                        <div class="prod-cat">Living Room</div>
+                        <h3 class="prod-title">Glass Display Cabinet</h3>
+                        <span class="prod-price">KSh 45,000</span>
+                        <button class="btn-wa" onclick="orderViaWhatsapp('Glass Display Cabinet')">
+                            <i class="fab fa-whatsapp"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Banner -->
+    <section class="cta-banner">
+        <div class="container" data-aos="zoom-in">
+            <h2>Have a Custom Design in Mind?</h2>
+            <p style="max-width: 600px; margin: 15px auto 30px;">Our artisans can bring your unique vision to life. Visit our workshop or call us to discuss bespoke furniture.</p>
+            <a href="tel:0728447710" class="btn" style="background: white; color: var(--primary);">
+                <i class="fas fa-phone-alt"></i> Call 0728447710
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding contact" id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+                <p>Visit our showroom or send us a message.</p>
+            </div>
+
+            <div class="contact-container" data-aos="fade-up">
+                <div class="contact-info">
+                    <h3>Contact Info</h3>
+                    <div class="info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Location</strong><br>
+                            Westlands, Nairobi, Kenya
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong><br>
+                            <a href="tel:0728447710" style="color:white;">0728447710</a>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@achokifurnitures.co.ke
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours</strong><br>
+                            Mon-Sat: 8am - 6pm
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Send Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Your Message or Custom Order Details" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Achoki Furnitures</h4>
+                    <p>Premium handcrafted furniture made in Kenya. We turn sustainable timber into timeless pieces for your home.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Shop</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Delivery Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Care Guide</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates on new arrivals.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed successfully!', 'success');">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Achoki Furnitures. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/254728447710" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // --- Sticky Header Effect ---
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+                backToTop.classList.add('active');
+            } else {
+                header.classList.remove('scrolled');
+                backToTop.classList.remove('active');
+            }
+        });
+
+        // --- Mobile Navigation ---
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const navOverlay = document.getElementById('navOverlay');
+        const closeNav = document.getElementById('closeNav');
+        const mobileLinks = document.querySelectorAll('.mobile-nav a');
+
+        function toggleMenu() {
+            mobileNav.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+        }
+
+        mobileToggle.addEventListener('click', toggleMenu);
+        closeNav.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // --- Back to Top ---
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- Product Filtering ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const products = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+
+                products.forEach(product => {
+                    if (filterValue === 'all' || product.getAttribute('data-category') === filterValue) {
+                        product.style.display = 'block';
+                        // Refresh AOS animation for filtered items
+                        setTimeout(() => product.classList.add('aos-animate'), 50);
+                    } else {
+                        product.style.display = 'none';
+                        product.classList.remove('aos-animate');
+                    }
+                });
+            });
+        });
+
+        // --- Toast Notification System ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = type === 'success' ? 'fa-check-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `<i class="fas ${icon}"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- WhatsApp Integration ---
+        function orderViaWhatsapp(productName) {
+            const phoneNumber = "254728447710"; // Converted from 0728447710
+            const message = `Hello Achoki Furnitures, I am interested in ordering the ${productName}. Is it available?`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- Cart Logic ---
+        let cartTotal = 0;
+        function addToCart(itemName) {
+            cartTotal++;
+            document.getElementById('cartCount').innerText = cartTotal;
+            showToast(`Added ${itemName} to cart`, 'success');
+        }
+
+        // --- Form Handling ---
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate form submission
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                showToast('Message sent successfully!', 'success');
+                this.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
